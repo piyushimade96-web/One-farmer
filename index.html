@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriConnect | Contractor & Farmer Bridge</title>
+    <style>
+        :root {
+            --primary: #2d5a27;
+            --secondary: #5d4037;
+            --accent: #fbc02d;
+            --bg: #f4f7f4;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg); }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-login {
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Hero / Search Section */
+        .search-area {
+            background: var(--secondary);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .search-box {
+            padding: 12px;
+            width: 300px;
+            border-radius: 5px;
+            border: none;
+            margin-top: 1rem;
+        }
+
+        /* Farmer Cards Grid */
+        .directory {
+            padding: 3rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .farmer-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .farmer-card:hover { transform: translateY(-5px); }
+
+        .farmer-info { padding: 1.5rem; }
+        .tag { 
+            background: #e8f5e9; 
+            color: var(--primary); 
+            padding: 3px 10px; 
+            border-radius: 15px; 
+            font-size: 0.8rem; 
+            font-weight: bold;
+        }
+
+        .contact-btn {
+            display: block;
+            width: 100%;
+            background: var(--accent);
+            color: #333;
+            text-align: center;
+            padding: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+
+        /* Simple Modal for Login */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">🚜 AgriConnect</div>
+        <div>
+            <a href="#" class="btn-login" onclick="openModal()">Contractor Login</a>
+        </div>
+    </nav>
+
+    <header class="search-area">
+        <h1>Find Farmers for Your Project</h1>
+        <p>Directly connect with local farmers for harvesting, labor, or equipment.</p>
+        <input type="text" class="search-box" placeholder="Search by crop or location...">
+    </header>
+
+    <main class="directory">
+        <div class="farmer-card">
+            <div class="farmer-info">
+                <span class="tag">Available Now</span>
+                <h3>John Doe</h3>
+                <p>📍 Location: Iowa, US</p>
+                <p>🚜 Specialty: Wheat & Corn Harvesting</p>
+                <p>⭐ 4.9/5 (24 Jobs Completed)</p>
+                <a href="tel:+123456789" class="contact-btn">Call Farmer Directly</a>
+            </div>
+        </div>
+
+        <div class="farmer-card">
+            <div class="farmer-info">
+                <span class="tag" style="background:#fff3e0; color:#ef6c00;">High Yield Specialist</span>
+                <h3>Sarah Smith</h3>
+                <p>📍 Location: Nebraska, US</p>
+                <p>🚜 Specialty: Organic Soil Prep</p>
+                <p>⭐ 5.0/5 (12 Jobs Completed)</p>
+                <a href="mailto:sarah@farm.com" class="contact-btn">Email Contractor Request</a>
+            </div>
+        </div>
+
+        <div class="farmer-card">
+            <div class="farmer-info">
+                <span class="tag">Equipment Owner</span>
+                <h3>Mike Ross</h3>
+                <p>📍 Location: Kansas, US</p>
+                <p>🚜 Specialty: Heavy Transport & Tilling</p>
+                <p>⭐ 4.7/5 (45 Jobs Completed)</p>
+                <a href="tel:+198765432" class="contact-btn">Call Farmer Directly</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h2 style="color: var(--primary)">Contractor Login</h2>
+            <p>Access the full directory and verified contact details.</p>
+            <input type="text" placeholder="Username/Email">
+            <input type="password" placeholder="Password">
+            <button class="btn-login" style="width: 100%; border: none; cursor: pointer;">Sign In</button>
+            <button onclick="closeModal()" style="background:none; border:none; color:red; margin-top:10px; cursor:pointer;">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal() { document.getElementById('loginModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('loginModal').style.display = 'none'; }
+    </script>
+
+</body>
+</html>
